@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haul · Big files, sorted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gabarito:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, personal, confident; a friendly courier for heavy files
+   IDEA: a delivery route: files ride from one device, up to the cloud, and out to every other device
+   PICTURE: tappable hero scene, laptop, phone and tablet under a big cloud, a file you can send along the route
+   COLOUR and TYPE: tidepool aqua, seafoam pink and seaglow bands, deep current blue ink; Instrument Serif + Figtree
+   LAYOUT: centred hero over a wide scene, then bands: ticker, specs, route stops, flip cards, plan picker, carousel, FAQ, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0E1C45);--ink:light-dark(#1D4190,#F2F6FF);--mute:light-dark(#4A6199,#AFC0E6);
+--butter:light-dark(#EAF4BB,#24366A);--butter2:#EAF4BB;--lilac:light-dark(#FBE2FD,#1A2C60);--lilac2:#FBE2FD;
+--tide:light-dark(#C2E6FC,#16295C);--coral:#1D4190;--card:light-dark(#FFFFFF,#152858);--line:light-dark(#1D4190,#3A5291)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic}
+h2{font-size:clamp(40px,5.4vw,60px)}
+h3{font-size:21px;font-weight:700}
+p{margin:0}a{color:inherit}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--line);font:700 16px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--card);color:var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.dark{background:#1D4190;color:#FFFFFF;border-color:#1D4190}
+:focus-visible{outline:3px solid #6FB6F0;outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font:400 34px 'Instrument Serif',Georgia,serif;text-decoration:none}
+.logo i{width:30px;height:22px;background:var(--coral);border-radius:14px 14px 6px 6px;position:relative}
+.logo i::after{content:"";position:absolute;left:9px;top:-7px;width:16px;height:14px;background:var(--coral);border-radius:50%}
+.links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}.links a:hover{background:var(--tide)}
+.status{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--mute)}
+.status b{width:9px;height:9px;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 4px #2FBF7133}
+/* hero */
+.hero{background:var(--tide);border-bottom:2px solid var(--line);padding-bottom:0}
+.hero .top{text-align:center;display:grid;justify-items:center;gap:20px}
+.hero h1{font-size:clamp(54px,8.4vw,108px);max-width:14ch}
+.hero .lead{color:var(--ink);opacity:.85;text-align:center}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.scene{position:relative;margin:36px auto 0;max-width:1000px;aspect-ratio:1000/420}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.send{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2}
+.count{position:absolute;right:0;top:6px;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 12px}
+/* ticker */
+.ticker{background:#1D4190;color:#FFFFFF;overflow:hidden;white-space:nowrap;padding:16px 0;border-bottom:2px solid var(--line)}
+.ticker div{display:inline-flex;gap:40px;animation:slide 38s linear infinite;font:400 26px 'Instrument Serif',Georgia,serif;padding-left:40px}
+.ticker span::before{content:"✦";color:var(--butter2);margin-right:40px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:36px}
+.spec{border:2px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.spec b{display:block;font:400 clamp(44px,5.4vw,62px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.spec span{color:var(--mute);font-size:15px}
+/* route */
+.route{background:var(--lilac);border-block:2px solid var(--line)}
+.stops{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 18px;position:relative}
+.stop{flex:1 1 140px;min-height:56px;border-radius:999px;border:2px solid var(--line);background:var(--card);font:700 16px Figtree,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.stop[aria-pressed=true]{background:#1D4190;color:#FFFFFF}
+.track{height:10px;border-radius:9px;background:var(--card);border:2px solid var(--line);position:relative;overflow:visible}
+.track i{position:absolute;left:0;top:-2px;height:10px;border-radius:9px;background:#1D4190;transition:width .5s}
+.track em{position:absolute;top:50%;width:34px;height:40px;transform:translate(-50%,-50%);background:var(--card);border:2px solid var(--line);border-radius:6px 14px 6px 6px;transition:left .5s;font-style:normal;display:grid;place-items:center;font:800 11px Figtree,system-ui,sans-serif}
+.detail{margin-top:30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,36px)}
+.detail h3{font-size:30px}
+.detail ul{margin:0;padding-left:20px;display:grid;gap:8px}
+/* flip cards */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+.flip{perspective:1000px;height:230px;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.face.f{background:var(--card)}.face.b{background:#1D4190;color:#FFFFFF;transform:rotateY(180deg)}
+.face small{font-weight:600;color:var(--mute)}.face.b small{color:var(--butter2)}
+.ico{width:54px;height:54px;border-radius:16px;border:2px solid var(--line);display:grid;place-items:center}
+/* planner */
+.planner{background:var(--butter);border-block:2px solid var(--line)}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.who button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.who button[aria-pressed=true]{background:#1D4190;color:#fff;border-color:#1D4190}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:24px}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:28px;display:grid;gap:14px;align-content:start;transition:transform .3s,box-shadow .3s}
+.plan.pick{transform:translateY(-8px);box-shadow:8px 8px 0 var(--line)}
+.price{font:400 56px/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}.price small{font:600 15px Figtree,system-ui,sans-serif;color:var(--mute)}
+.plan ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.tag{justify-self:start;font-size:13px;font-weight:700;background:var(--lilac2);color:#1D4190;border-radius:999px;padding:4px 12px;visibility:hidden}.plan.pick .tag{visibility:visible}
+/* carousel */
+.chead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 20px Figtree,system-ui,sans-serif;cursor:pointer}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:30px;padding-bottom:12px;scrollbar-width:thin}
+.case{flex:0 0 min(360px,84%);scroll-snap-align:start;border:2px solid var(--line);border-radius:26px;overflow:hidden;background:var(--card)}
+.case .art{height:170px;display:grid;place-items:center;border-bottom:2px solid var(--line)}
+.case .txt{padding:22px;display:grid;gap:10px}
+.case .k{font-size:13px;font-weight:700;color:var(--mute)}
+/* security + faq */
+.sec{background:#1D4190;color:#FFFFFF}
+.sec .lead{color:#C9D7F5}
+.locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
+.lock{border:2px solid #3A5291;border-radius:22px;padding:22px;display:grid;gap:8px}.lock h3{color:var(--butter2)}
+.faq{display:grid;gap:12px;margin-top:30px;max-width:860px}
+details{border:2px solid var(--line);border-radius:20px;background:var(--card);padding:0 22px}
+summary{cursor:pointer;font:700 18px Figtree,system-ui,sans-serif;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--mute)}
+footer{background:#1D4190;color:#FFFFFF;border-top:2px solid var(--line)}
+footer .btn.dark{background:#EAF4BB;color:#1D4190;border-color:#EAF4BB}footer .btn{border-color:#FFFFFF}
+footer h2{font-size:clamp(48px,7.5vw,96px);max-width:14ch}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:2px solid #FFFFFF55;font-weight:600}
+.foot .logo i,.foot .logo i::after{background:#EAF4BB}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:600px){.status{display:none}nav .wrap{gap:8px 12px}nav .btn{margin-left:auto;min-height:44px;padding:0 16px}.links{order:3;width:100%;margin-left:0;justify-content:space-between}.links a{padding:6px 4px;font-size:15px}.send{position:static;transform:none;display:flex;margin:10px auto 28px;width:max-content}.scene{margin-bottom:0;display:flex;flex-direction:column;aspect-ratio:auto;padding-top:40px}.scene svg{order:1}.send{order:2}.scene svg{height:auto;position:relative}.count{top:-4px}.detail{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><i></i>haul</a>
+<span class="status"><b></b>All systems hauling</span>
+<div class="links"><a href="#route">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+<a class="btn dark" href="#pricing">Start free</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<div class="top">
+<h1>Big files, <em>sorted.</em></h1>
+<p class="lead">Every device, every teammate. Haul stores, syncs and shares files of any size, from a 4K edit to a 300 GB game build, so your whole team has the latest version wherever they're working.</p>
+<div class="ctas"><a class="btn dark" href="#pricing">Start with 20 GB free</a><a class="btn" href="#route">See how it works</a></div>
+<div class="chips"><span class="chip">Files up to 500 GB</span><span class="chip">End-to-end encrypted</span><span class="chip">Mac, Windows, iOS, Android, web</span></div>
+</div>
+<div class="scene" id="scene">
+<span class="count" id="count">0 files hauled</span>
+<button class="btn dark send" id="send">Send a file ↑</button>
+<svg viewBox="0 0 1000 420" aria-label="A file travelling from a laptop up to the Haul cloud and down to a phone and a tablet">
+<defs><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4F3FD"/></linearGradient></defs>
+<g stroke="#1D4190" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55">
+<path id="p1" d="M210 300 C 210 180, 380 120, 470 105"/>
+<path id="p2" d="M530 105 C 640 120, 640 220, 640 290"/>
+<path id="p3" d="M560 100 C 760 90, 840 180, 840 280"/>
+</g>
+<g transform="translate(0 6)"><ellipse cx="500" cy="138" rx="200" ry="14" fill="#1D4190" opacity=".12"/>
+<path d="M330 120 a60 60 0 0 1 70-62 a85 85 0 0 1 160-14 a70 70 0 0 1 110 44 a48 48 0 0 1 0 64 H350 a50 50 0 0 1 -20-32z" fill="url(#cl)" stroke="#1D4190" stroke-width="3"/>
+<path d="M370 92 a40 40 0 0 1 40-26" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<g><ellipse cx="210" cy="402" rx="150" ry="10" fill="#1D4190" opacity=".15"/>
+<rect x="95" y="270" width="230" height="130" rx="12" fill="#1D4190"/><rect x="108" y="282" width="204" height="106" rx="6" fill="#FBE2FD"/>
+<rect x="60" y="396" width="300" height="12" rx="6" fill="#1D4190"/>
+<rect x="126" y="300" width="70" height="10" rx="5" fill="#fff"/><rect x="126" y="318" width="120" height="8" rx="4" fill="#fff" opacity=".6"/><rect x="126" y="342" width="160" height="30" rx="8" fill="#EAF4BB" stroke="#1D4190" stroke-width="2"/></g>
+<g><ellipse cx="640" cy="404" rx="60" ry="8" fill="#1D4190" opacity=".15"/>
+<rect x="595" y="288" width="90" height="116" rx="16" fill="#1D4190"/><rect x="603" y="298" width="74" height="96" rx="10" fill="#FBE2FD"/>
+<rect x="615" y="314" width="50" height="8" rx="4" fill="#fff"/><rect x="615" y="330" width="34" height="34" rx="8" fill="#EAF4BB" stroke="#1D4190" stroke-width="2"/></g>
+<g><ellipse cx="840" cy="404" rx="100" ry="9" fill="#1D4190" opacity=".15"/>
+<rect x="760" y="272" width="160" height="132" rx="16" fill="#1D4190"/><rect x="770" y="282" width="140" height="112" rx="9" fill="#C2E6FC"/>
+<rect x="786" y="298" width="60" height="9" rx="4" fill="#1D4190" opacity=".7"/>
+<g fill="#fff" stroke="#1D4190" stroke-width="2"><rect x="786" y="318" width="34" height="40" rx="6"/><rect x="826" y="318" width="34" height="40" rx="6"/><rect x="866" y="318" width="30" height="40" rx="6"/></g></g>
+<g id="files"></g>
+</svg>
+</div>
+</div></header>
+
+<div class="ticker" aria-label="File types people move with Haul"><div id="tick"></div></div>
+
+<section class="band"><div class="wrap">
+<h2>Made for the files email gives up on</h2>
+<p class="lead" style="margin-top:14px">Most cloud storage is built for documents. Haul is built for the heavy stuff, the footage, models and builds that take forever to send and are impossible to keep in sync.</p>
+<div class="specs">
+<div class="spec"><b>500 GB</b><span>largest single file you can upload</span></div>
+<div class="spec"><b>4×</b><span>faster uploads with parallel chunking</span></div>
+<div class="spec"><b>180 days</b><span>of version history on every file</span></div>
+<div class="spec"><b>0 KB</b><span>used on your laptop until you open a file</span></div>
+</div></div></section>
+
+<section class="band route" id="route"><div class="wrap">
+<h2>How a file travels</h2>
+<p class="lead" style="margin-top:14px">Tap each stop to follow one file from your desk to your team.</p>
+<div class="stops" id="stops"></div>
+<div class="track"><i id="fill"></i><em id="pin">.mp4</em></div>
+<div class="detail" id="detail"></div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+<h2>Everything you'd want, nothing in the way</h2>
+<p class="lead" style="margin-top:14px">Tap a card to flip it.</p>
+<div class="grid3" id="flips"></div>
+</div></section>
+
+<section class="band planner" id="pricing"><div class="wrap">
+<h2>Not sure which plan?</h2>
+<p class="lead" style="margin-top:14px;color:var(--ink)">Tell us who you are and we'll point you to the right one. Every plan starts with a 14-day free trial.</p>
+<div class="who" id="who"></div>
+<div class="plans" id="plans"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="chead"><div><h2>Who hauls with Haul</h2><p class="lead" style="margin-top:14px">The teams whose files are too big for everything else.</p></div>
+<div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+<div class="car" id="car" tabindex="0"></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+<h2>Locked down, without slowing down</h2>
+<p class="lead" style="margin-top:14px">Your files are encrypted before they leave your device, and only the people you choose can open them.</p>
+<div class="locks">
+<div class="lock"><h3>End-to-end encryption</h3><p>AES-256 on every file, with keys that stay with your team.</p></div>
+<div class="lock"><h3>Links you control</h3><p>Passwords, expiry dates and download limits on every share link.</p></div>
+<div class="lock"><h3>Single sign-on</h3><p>Sign in with Google, Microsoft or Okta, and remove access in one click.</p></div>
+<div class="lock"><h3>Audit log</h3><p>See who opened, edited or downloaded what, and when.</p></div>
+</div></div></section>
+
+<section class="band" id="faq"><div class="wrap">
+<h2>Questions, answered</h2>
+<div class="faq" id="faqs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h2>Stop waiting for files <em>to send.</em></h2>
+<div class="ctas" style="justify-content:flex-start;margin-top:28px"><a class="btn dark" href="#pricing">Start with 20 GB free</a><a class="btn" href="#route">See how it works</a></div>
+<div class="foot"><a class="logo" href="#top"><i></i>haul</a><span>Big files, sorted.</span><span>© 2026 Haul</span></div>
+</div></footer>
+
+<script>{
+const $=s=>document.querySelector(s);
+/* ticker */
+const types=['4K video','RAW photos','CAD models','Game builds','Audio stems','3D renders','Datasets','Figma exports','Drone footage','Sample libraries'];
+$('#tick').innerHTML=[...types,...types].map(t=>`<span>${t}</span>`).join('');
+/* hero send */
+let n=0;const g=$('#files'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const names=['edit_v4.mp4','set_plan.dwg','build_212.zip','stems.wav','shoot_raw.cr3','render.exr'];
+function ride(pathId,label,delay,done){const p=document.getElementById(pathId),L=p.getTotalLength();
+ const el=document.createElementNS('http://www.w3.org/2000/svg','g');
+ el.innerHTML=`<rect x="-40" y="-16" width="80" height="32" rx="9" fill="#1D4190" stroke="#1D4190" stroke-width="2.5"/><text x="0" y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#EAF4BB" font-family="Figtree">${label}</text>`;
+ g.appendChild(el);let t0=null;const dur=reduce?1:1200;
+ const step=ts=>{if(t0===null)t0=ts+delay;const k=Math.max(0,Math.min(1,(ts-t0)/dur));const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+  const pt=p.getPointAtLength(e*L);el.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  if(k<1)requestAnimationFrame(step);else{el.remove();done&&done()}};requestAnimationFrame(step)}
+$('#send').addEventListener('click',()=>{const f=names[n%names.length].split('.').pop();const short='.'+f;
+ ride('p1',short,0,()=>{ride('p2',short,0);ride('p3',short,120,()=>{n++;$('#count').textContent=n+(n===1?' file':' files')+' hauled'})})});
+/* route */
+const stops=[
+['Drop','Drag it in, any size','Drop a file into the Haul folder, the app or the browser. Big files are split into chunks and uploaded in parallel.',['No size cap below 500 GB','Uploads pause and resume if your wifi drops','Keep working while it uploads'],8],
+['Encrypt','Locked before it leaves','Every chunk is encrypted on your device before it travels anywhere, so nobody in between can read it.',['AES-256 encryption','Keys stay with your team','Nothing readable on our servers'],30],
+['Sync','Everywhere, almost instantly','Haul only re-sends the parts of a file that changed, so a small edit to a huge file syncs in seconds.',['Block-level sync','Choose which folders live on each device','Files stay in the cloud until you open them'],52],
+['Share','Send a link, not an attachment','Share a folder with your team or a link with a client. They can preview video, images and 3D files without downloading.',['Password and expiry on links','Preview over 120 file types','Comments right on the file'],74],
+['Track','Know what happened','See who viewed, downloaded or changed a file, and roll back to any version from the last 180 days.',['Full activity log','180-day version history','Restore deleted files in one click'],94]];
+let cur=0;
+$('#stops').innerHTML=stops.map((s,i)=>`<button class="stop" data-i="${i}" aria-pressed="false">${s[0]}</button>`).join('');
+function show(i){cur=i;const s=stops[i];
+ document.querySelectorAll('.stop').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('#fill').style.width=s[4]+'%';$('#pin').style.left=s[4]+'%';
+ $('#detail').innerHTML=`<div><p class="note" style="margin:0 0 8px">Stop ${i+1} of ${stops.length}</p><h3>${s[1]}</h3></div><div style="display:grid;gap:14px"><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+$('#stops').addEventListener('click',e=>{const b=e.target.closest('.stop');if(b)show(+b.dataset.i)});show(0);
+/* flips */
+const icon=(c,d)=>`<span class="ico" style="background:${c}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1D4190" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+const feats=[
+['Resumable uploads','Lose wifi halfway through a 90 GB upload? Haul picks up exactly where it stopped, even after a restart.','#EAF4BB','<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'],
+['Version history','Every save is kept for 180 days. Compare versions side by side and restore any of them in a click.','#FBE2FD','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+['Smart sync','Files appear on every device but take up no space until you open them. Pin the ones you need offline.','#C2E6FC','<path d="M4 15a4 4 0 0 1 2-7.5 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17 15H4z"/>'],
+['Client links','Send a branded link with a password and an expiry date. Clients preview and comment without an account.','#FBE2FD','<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'],
+['Team spaces','Give each project its own space with its own members, so the right people see the right files.','#EAF4BB','<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 0 6 1.8 6 5.5"/>'],
+['Instant previews','Scrub through 8K video, rotate 3D models and zoom into RAW photos straight from the browser.','#FBE2FD','<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>']];
+$('#flips').innerHTML=feats.map(f=>`<button class="flip" aria-pressed="false"><div class="in"><div class="face f">${icon(f[2],f[3])}<div><h3>${f[0]}</h3><small>Tap to flip</small></div></div><div class="face b"><small>${f[0]}</small><p>${f[1]}</p></div></div></button>`).join('');
+$('#flips').addEventListener('click',e=>{const c=e.target.closest('.flip');if(c){c.classList.toggle('on');c.setAttribute('aria-pressed',c.classList.contains('on'))}});
+/* planner */
+const plans=[['Free','$0','forever',['20 GB storage','Files up to 5 GB','2 devices','Share links with expiry']],
+['Pro','$9','a month',['2 TB storage','Files up to 250 GB','Unlimited devices','180-day version history','Password-protected links']],
+['Team','$15','per person, a month',['5 TB per person, pooled','Files up to 500 GB','Team spaces and roles','Single sign-on and audit log','Priority support']]];
+const who=[["I'm just trying it out",0],["I work solo with big files",1],["We're a team of 3 or more",2]];
+$('#plans').innerHTML=plans.map(p=>`<div class="plan"><span class="tag">Best fit for you</span><h3>${p[0]}</h3><div class="price">${p[1]} <small>${p[2]}</small></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p[0]==='Pro'?'dark':''}" href="#top">Start ${p[0]==='Free'?'free':'14-day trial'}</a></div>`).join('');
+$('#who').innerHTML=who.map((w,i)=>`<button data-i="${i}" aria-pressed="false">${w[0]}</button>`).join('');
+function pick(i){document.querySelectorAll('#who button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.querySelectorAll('.plan').forEach((p,j)=>p.classList.toggle('pick',j===who[i][1]))}
+$('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});pick(1);
+/* carousel */
+const cases=[['Video editors','Post-production','Share cuts with clients for review, and keep every editor on the latest timeline without shipping hard drives.','#EAF4BB'],
+['Architects','Design and build','Send heavy CAD and BIM files to contractors on site, and know they always have the current drawings.','#FBE2FD'],
+['Game studios','Games','Move nightly builds and asset libraries between studios in different time zones, overnight and automatically.','#C2E6FC'],
+['Photographers','Photography','Deliver full shoots in RAW with a branded gallery link, and let clients pick favourites right in the browser.','#FBE2FD'],
+['Music producers','Audio','Pass stems and sessions back and forth with collaborators, with every version saved along the way.','#EAF4BB'],
+['Research labs','Science','Store and share huge datasets with your whole lab, with access controls on every folder.','#FBE2FD']];
+const art=c=>`<svg width="150" height="110" viewBox="0 0 150 110"><rect x="18" y="22" width="70" height="80" rx="10" fill="#fff" stroke="#1D4190" stroke-width="3"/><rect x="62" y="10" width="70" height="80" rx="10" fill="${c}" stroke="#1D4190" stroke-width="3"/><rect x="74" y="26" width="34" height="8" rx="4" fill="#1D4190"/><rect x="74" y="42" width="46" height="6" rx="3" fill="#1D4190" opacity=".4"/><rect x="74" y="54" width="40" height="6" rx="3" fill="#1D4190" opacity=".4"/></svg>`;
+$('#car').innerHTML=cases.map(c=>`<article class="case"><div class="art" style="background:${c[3]}33">${art(c[3])}</div><div class="txt"><span class="k">${c[1]}</span><h3>${c[0]}</h3><p>${c[2]}</p></div></article>`).join('');
+const car=$('#car');const go=d=>{const w=car.querySelector('.case').offsetWidth+18;car.scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
+$('#prev').addEventListener('click',()=>go(-1));$('#next').addEventListener('click',()=>go(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+/* faq */
+const faqs=[['How big can my files be?','Up to 5 GB on Free, 250 GB on Pro and 500 GB on Team. There is no limit on how many files you upload.'],
+['What happens if my upload gets interrupted?','Haul uploads in chunks, so it picks up from the last finished chunk instead of starting again, even after you restart your computer.'],
+['Do the people I share with need an account?','No. Anyone with your link can preview, comment and download, and you can add a password or an expiry date.'],
+['Can Haul read my files?','No. Files are encrypted on your device before they upload, and the keys stay with your team.'],
+['Can I move my files from another service?','Yes. Connect Google Drive, Dropbox or OneDrive and Haul copies everything across in the background.'],
+['Can I cancel anytime?','Yes. Cancel from your settings and keep access until the end of your billing period. Your files stay downloadable for 30 days.']];
+$('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+}</script>
+</body></html>
